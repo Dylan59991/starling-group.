@@ -174,8 +174,8 @@
 <section><div class="section">
 <div class="section-head"><div><div class="eyebrow">Fil communautaire</div><h2>Découvrez les <i>publications.</i></h2></div><p>Retrouvez ici les publications de la communauté, organisées par projet.</p></div>
 <div class="idea-filter"><label for="projectFilter">Choisir une catégorie</label><select id="projectFilter"><option value="all">Toutes les catégories</option><option value="illit">ILLIT</option><option value="site">Amélioration du site</option><option value="lisa">Starling × Lisa — Luxury Collection</option><option value="disney">Disney × Starling</option></select><p class="filter-hint" id="catalogue-count">Chargement du catalogue…</p></div>
-<div class="deal-grid" id="catalogue-grid" aria-live="polite"></div>
-<p class="disclaimer">Les 250 propositions ci-dessous sont des idées fictives de travail, non des annonces, produits, partenariats ou décisions approuvés. Les boutons Valider / Refuser enregistrent le choix dans le navigateur utilisé.</p>
+<div class="social-feed" id="social-content" aria-live="polite"></div>
+<p class="disclaimer">Les 250 commentaires ci-dessous sont des suggestions fictives de la communauté. Les mentions J’aime et les statuts de modération sont enregistrés dans le navigateur utilisé.</p>
 </div></section>
 </div>
 
@@ -321,33 +321,53 @@ Object.entries(catalogueGroups).forEach(([key,g])=>{
   catalogueItems.push({id:key+"-catalogue-"+String(n).padStart(3,"0"),category:key,title,description});
  }));
 });
-const catalogueGrid=document.getElementById("catalogue-grid");
+const catalogueGrid=document.getElementById("social-content");
 const catalogueFilter=document.getElementById("projectFilter");
 function renderCatalogue(){
  if(!catalogueGrid)return;
  const chosen=catalogueFilter?catalogueFilter.value:"all";
- const items=catalogueItems.filter(item=>chosen==="all"||item.category===chosen);
  catalogueGrid.replaceChildren();
- items.forEach(item=>{
-  const card=document.createElement("article");card.className="deal-card";
-  const top=document.createElement("div");top.className="deal-top";
-  const tag=document.createElement("span");tag.className="comm-badge";tag.textContent=catalogueGroups[item.category].icon+" "+catalogueGroups[item.category].label;
-  const id=document.createElement("span");id.className="deal-id";id.textContent="ID "+item.id.toUpperCase();
-  top.append(tag,id);
-  const title=document.createElement("h3");title.textContent=item.title;
-  const desc=document.createElement("p");desc.className="deal-desc";desc.textContent=item.description;
-  const actions=document.createElement("div");actions.className="idea-moderation";
-  const yes=document.createElement("button");yes.type="button";yes.className="approve";yes.textContent="✓ Valider";
-  const no=document.createElement("button");no.type="button";no.className="reject";no.textContent="✕ Refuser";
-  const status=document.createElement("span");status.className="decision";
-  let decision="";try{decision=localStorage.getItem("starling-catalogue-decision-"+item.id)||"";}catch(e){}
-  function paint(){yes.classList.toggle("selected",decision==="approved");no.classList.toggle("selected",decision==="rejected");status.textContent=decision==="approved"?"Idée validée":decision==="rejected"?"Idée refusée":"En attente";yes.setAttribute("aria-pressed",String(decision==="approved"));no.setAttribute("aria-pressed",String(decision==="rejected"));}
-  yes.addEventListener("click",()=>{decision=decision==="approved"?"":"approved";try{localStorage.setItem("starling-catalogue-decision-"+item.id,decision);}catch(e){}paint();});
-  no.addEventListener("click",()=>{decision=decision==="rejected"?"":"rejected";try{localStorage.setItem("starling-catalogue-decision-"+item.id,decision);}catch(e){}paint();});
-  actions.append(yes,no,status);card.append(top,title,desc,actions);catalogueGrid.append(card);paint();
+ Object.entries(catalogueGroups).forEach(([key,group])=>{
+  if(chosen!=="all"&&chosen!==key)return;
+  const post=document.createElement("article");post.className="post";post.dataset.project=key;
+  const top=document.createElement("div");top.className="post-top";
+  const author=document.createElement("strong");author.textContent="STARLING COMMUNITY";
+  const category=document.createElement("small");category.textContent=group.icon+" "+group.label;
+  top.append(author,category);
+  const heading=document.createElement("h3");heading.textContent="Suggestions de la communauté — "+group.label;
+  const intro=document.createElement("p");intro.textContent="Les membres partagent ici leurs idées et propositions pour ce projet.";
+  post.append(top,heading,intro);
+  const items=catalogueItems.filter(item=>item.category===key);
+  items.forEach((item,index)=>{
+   const comment=document.createElement("div");comment.className="comment";comment.dataset.commentId=item.id;
+   const name=document.createElement("strong");name.textContent="@MembreStarling"+String(index+1).padStart(3,"0")+" · Suggestion";
+   const ideaTitle=document.createElement("p");ideaTitle.style.fontWeight="750";ideaTitle.textContent=item.title;
+   const desc=document.createElement("p");desc.textContent=item.description;
+   const actions=document.createElement("div");actions.className="comment-actions";
+   const like=document.createElement("button");like.type="button";like.className="like-btn";
+   const heart=document.createElement("span");heart.className="heart";
+   const label=document.createElement("span");label.textContent="J’aime";
+   const count=document.createElement("span");count.className="like-count";
+   let liked=false,likes=0;
+   try{likes=Number(localStorage.getItem("starling-likes-count-"+item.id)||0);liked=localStorage.getItem("starling-liked-"+item.id)==="true";}catch(e){}
+   heart.textContent=liked?"♥":"♡";count.textContent=String(likes);if(liked)like.classList.add("liked");
+   like.setAttribute("aria-pressed",String(liked));like.append(heart,label,count);
+   like.addEventListener("click",()=>{liked=!liked;likes=Math.max(0,likes+(liked?1:-1));heart.textContent=liked?"♥":"♡";count.textContent=String(likes);like.classList.toggle("liked",liked);like.setAttribute("aria-pressed",String(liked));try{localStorage.setItem("starling-liked-"+item.id,String(liked));localStorage.setItem("starling-likes-count-"+item.id,String(likes));}catch(e){}});
+   actions.append(like);
+   const moderation=document.createElement("div");moderation.className="idea-moderation";
+   const yes=document.createElement("button");yes.type="button";yes.className="approve";yes.textContent="✓ Valider";
+   const no=document.createElement("button");no.type="button";no.className="reject";no.textContent="✕ Refuser";
+   const status=document.createElement("span");status.className="decision";
+   let decision="";try{decision=localStorage.getItem("starling-catalogue-decision-"+item.id)||"";}catch(e){}
+   function paint(){yes.classList.toggle("selected",decision==="approved");no.classList.toggle("selected",decision==="rejected");status.textContent=decision==="approved"?"Idée validée":decision==="rejected"?"Idée refusée":"En attente";yes.setAttribute("aria-pressed",String(decision==="approved"));no.setAttribute("aria-pressed",String(decision==="rejected"));}
+   yes.addEventListener("click",()=>{decision=decision==="approved"?"":"approved";try{localStorage.setItem("starling-catalogue-decision-"+item.id,decision);}catch(e){}paint();});
+   no.addEventListener("click",()=>{decision=decision==="rejected"?"":"rejected";try{localStorage.setItem("starling-catalogue-decision-"+item.id,decision);}catch(e){}paint();});
+   moderation.append(yes,no,status);comment.append(name,ideaTitle,desc,actions,moderation);post.append(comment);paint();
+  });
+  const total=document.createElement("div");total.className="comment-count";total.textContent=items.length+" commentaires";post.append(total);catalogueGrid.append(post);
  });
  const count=document.getElementById("catalogue-count");
- if(count)count.textContent=items.length+" idées affichées · "+catalogueItems.length+" idées au total";
+ if(count)count.textContent=(chosen==="all"?catalogueItems.length:catalogueItems.filter(item=>item.category===chosen).length)+" commentaires affichés";
 }
 if(catalogueFilter)catalogueFilter.addEventListener("change",renderCatalogue);
 renderCatalogue();
