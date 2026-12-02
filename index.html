@@ -53,7 +53,7 @@
 .deal-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:18px;padding-top:13px;border-top:1px solid var(--line);font-size:9px;color:#7a8494}
 @media(max-width:800px){.deal-grid{grid-template-columns:1fr}.navlinks{flex-wrap:wrap;justify-content:center}.navlinks button{padding:8px 10px;font-size:10px}}
 
-.idea-moderation{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.idea-moderation button{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:10px;font-weight:800;cursor:pointer;background:#fff;color:var(--navy)}.idea-moderation button.approve{border-color:#b7d9c8;color:#216b4b}.idea-moderation button.reject{border-color:#e5c1c1;color:#a33f3f}.idea-moderation button.selected{color:#fff}.idea-moderation button.approve.selected{background:#287a5b}.idea-moderation button.reject.selected{background:#b54747}.idea-moderation .decision{font-size:10px;color:var(--muted);font-weight:700}</style>
+.idea-moderation{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}.idea-moderation button{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:10px;font-weight:800;cursor:pointer;background:#fff;color:var(--navy)}.idea-moderation button.pending{border-color:#d6bd91;color:#80602f}.idea-moderation button.pending.selected{background:#946d36;color:#fff}.idea-moderation button.delete-idea{border-color:#e5c1c1;color:#a33f3f}.idea-moderation .decision{font-size:10px;color:var(--muted);font-weight:700}</style>
 </head>
 <body>
 <div class="topline"></div>
@@ -420,7 +420,34 @@ function initCommentLikes(){
 }
 initCommentLikes();
 
-function initIdeaModeration(){document.querySelectorAll('#social-content .comment').forEach((comment,index)=>{if(comment.querySelector('.idea-moderation'))return;const id=comment.dataset.commentId||'idea-'+(index+1);const wrap=document.createElement('div');wrap.className='idea-moderation';const yes=document.createElement('button');yes.type='button';yes.className='approve';yes.textContent='✓ Valider';const no=document.createElement('button');no.type='button';no.className='reject';no.textContent='✕ Refuser';const status=document.createElement('span');status.className='decision';let decision='';try{decision=localStorage.getItem('starling-idea-decision-'+id)||'';}catch(e){}function paint(){yes.classList.toggle('selected',decision==='approved');no.classList.toggle('selected',decision==='rejected');status.textContent=decision==='approved'?'Idée validée':decision==='rejected'?'Idée refusée':'En attente de décision';yes.setAttribute('aria-pressed',String(decision==='approved'));no.setAttribute('aria-pressed',String(decision==='rejected'));}yes.addEventListener('click',()=>{decision=decision==='approved'?'':'approved';try{localStorage.setItem('starling-idea-decision-'+id,decision);}catch(e){}paint();});no.addEventListener('click',()=>{decision=decision==='rejected'?'':'rejected';try{localStorage.setItem('starling-idea-decision-'+id,decision);}catch(e){}paint();});wrap.append(yes,no,status);comment.append(wrap);paint();});}initIdeaModeration();
+function initIdeaModeration(){
+  let deleted=[];
+  try{deleted=JSON.parse(localStorage.getItem('starling-deleted-ideas')||'[]');}catch(e){}
+  document.querySelectorAll('#social-content .comment').forEach((comment,index)=>{
+    const id=comment.dataset.commentId||'idea-'+(index+1);
+    if(deleted.includes(id)){comment.remove();return;}
+    if(comment.querySelector('.idea-moderation'))return;
+    const wrap=document.createElement('div');wrap.className='idea-moderation';
+    const pending=document.createElement('button');pending.type='button';pending.className='pending';pending.textContent='⏳ En attente de développement';
+    const remove=document.createElement('button');remove.type='button';remove.className='delete-idea';remove.textContent='🗑️ Supprimer l’idée déjà développée';
+    const status=document.createElement('span');status.className='decision';
+    let isPending=false;
+    try{isPending=localStorage.getItem('starling-idea-pending-'+id)==='true';}catch(e){}
+    function paint(){pending.classList.toggle('selected',isPending);pending.setAttribute('aria-pressed',String(isPending));status.textContent=isPending?'Statut : en attente de développement':'Statut : à examiner';}
+    pending.addEventListener('click',()=>{
+      isPending=!isPending;
+      try{localStorage.setItem('starling-idea-pending-'+id,String(isPending));}catch(e){}
+      paint();
+    });
+    remove.addEventListener('click',()=>{
+      if(!window.confirm('Supprimer définitivement ce commentaire de votre affichage ?'))return;
+      try{const ids=JSON.parse(localStorage.getItem('starling-deleted-ideas')||'[]');if(!ids.includes(id))ids.push(id);localStorage.setItem('starling-deleted-ideas',JSON.stringify(ids));}catch(e){}
+      comment.remove();
+    });
+    wrap.append(pending,remove,status);comment.append(wrap);paint();
+  });
+}
+initIdeaModeration();
 // Filtrer les suggestions communautaires par projet.
 const projectFilter=document.getElementById('projectFilter');
 if(projectFilter){
