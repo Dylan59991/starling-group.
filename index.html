@@ -78,6 +78,18 @@ body.dark-mode .site-invite strong{color:#e7edf7}
 .theme-toggle:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(16,28,53,.12)}
 body.dark-mode .theme-toggle{background:#263653;color:#f3dfb8;border-color:#806b49}
 @media(max-width:800px){.theme-toggle{margin-left:auto;padding:8px 10px;font-size:10px}}
+
+/* Fiches détaillées des entreprises et partenariats */
+.entity-clickable,.partner-clickable{cursor:pointer;position:relative;outline:none}
+.entity-clickable:focus-visible,.partner-clickable:focus-visible{outline:3px solid rgba(181,138,74,.55);outline-offset:3px}
+.detail-hint{display:block;margin-top:12px;color:#946d36;font-size:10px;font-weight:800;letter-spacing:.07em}
+.detail-overlay{position:fixed;inset:0;z-index:100;background:rgba(5,12,25,.72);display:none;align-items:center;justify-content:center;padding:22px;backdrop-filter:blur(7px)}
+.detail-overlay.open{display:flex}
+.detail-dialog{position:relative;width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;color:#17233a;border:1px solid #d8c49f;border-radius:22px;padding:34px;box-shadow:0 28px 80px rgba(0,0,0,.3)}
+.detail-dialog .eyebrow{margin-bottom:10px}.detail-dialog h2{font:36px/1.12 Georgia,serif;font-weight:400;color:#17233a;margin:8px 40px 15px 0}.detail-dialog p{font-size:13px;color:#596579;line-height:1.75}.detail-dialog h3{font:21px Georgia,serif;font-weight:400;color:#17233a;margin:22px 0 7px}.detail-dialog ul{padding-left:20px;color:#596579;font-size:13px;line-height:1.8}.detail-close{position:absolute;right:18px;top:17px;border:1px solid #e4e7ec;background:#f8f9fb;color:#17233a;border-radius:50%;width:36px;height:36px;font-size:20px;cursor:pointer}
+.detail-footnote{font-size:10px!important;border-top:1px solid #e4e7ec;padding-top:14px;margin-top:22px;color:#7a8494!important}
+body.dark-mode .detail-dialog{background:#121c2e;color:#edf1f7;border-color:#806b49}body.dark-mode .detail-dialog h2,body.dark-mode .detail-dialog h3{color:#e7edf7}body.dark-mode .detail-dialog p,body.dark-mode .detail-dialog ul{color:#aab5c5}body.dark-mode .detail-close{background:#1b2940;color:#e7edf7;border-color:#34435b}
+@media(max-width:600px){.detail-dialog{padding:27px 22px}.detail-dialog h2{font-size:30px}}
 </style>
 </head>
 <body>
@@ -116,14 +128,14 @@ body.dark-mode .theme-toggle{background:#263653;color:#f3dfb8;border-color:#806b
 <div class="page" id="page-companies">
 <section class="finance-hero"><div class="section"><div class="eyebrow">Starling Group · Organisation</div><h1>Nos <i style="color:var(--gold2)">entreprises.</i></h1><p>Les sociétés officiellement créées au sein de Starling Group.</p></div></section>
 <section><div class="section"><div class="section-head"><div><div class="eyebrow">Entités du groupe</div><h2>Les entreprises <i>officielles.</i></h2></div><p>Présentation des entités confirmées dans l'univers Starling Group.</p></div><div class="entity-grid">
-<article class="entity"><div><h3>Starling Group</h3><small>Groupe fondateur · Maison mère</small><p>Structure centrale portant la vision, la stratégie et le développement international du groupe.</p></div><div class="entity-mark">SG</div></article>
-<article class="entity"><div><h3>Starling Entertainment</h3><small>Divertissement · K-pop</small><p>Label consacré à la musique et au développement de projets artistiques, notamment autour d'ILLIT.</p></div><div class="entity-mark">SE</div></article>
+<article class="entity entity-clickable" tabindex="0" role="button" data-detail="starling-group"><div><h3>Starling Group</h3><small>Groupe fondateur · Maison mère</small><p>Structure centrale portant la vision, la stratégie et le développement international du groupe.</p><span class="detail-hint">Voir les détails ↗</span></div><div class="entity-mark">SG</div></article>
+<article class="entity entity-clickable" tabindex="0" role="button" data-detail="starling-entertainment"><div><h3>Starling Entertainment</h3><small>Divertissement · K-pop</small><p>Label consacré à la musique et au développement de projets artistiques, notamment autour d'ILLIT.</p><span class="detail-hint">Voir les détails ↗</span></div><div class="entity-mark">SE</div></article>
 </div><p class="section-note">Aucune autre filiale n'est présentée comme créée à ce jour.</p></div></section></div>
 <div class="page" id="page-official-partners">
 <section class="finance-hero"><div class="section"><div class="eyebrow">Starling Group · Alliances</div><h1>Partenariats <i style="color:var(--gold2)">officiels.</i></h1><p>Retrouvez ici les collaborations et partenariats annoncés officiellement dans l'univers Starling Group.</p></div></section>
 <section><div class="section"><div class="section-head"><div><div class="eyebrow">Alliances annoncées</div><h2>Nos partenaires <i>officiels.</i></h2></div><p>Les propositions commerciales en attente restent dans « Demandes de partenariat » et ne sont pas affichées ici.</p></div><div class="partner-grid">
-<article class="partner"><div class="eyebrow">Partenaire officiel</div><h3>Disneyland Paris</h3><p>Partenariat annoncé avec Starling Group, comprenant des projets de merchandising et des collaborations artistiques volontaires.</p><span class="status confirmed">Partenariat annoncé</span></article>
-<article class="partner"><div class="eyebrow">Collaboration annoncée</div><h3>Starling × Lisa — Luxury Collection</h3><p>Collection de mode et d'accessoires en préparation, avec un investissement annoncé de 180 millions d'euros.</p><span class="status confirmed">Collaboration annoncée</span></article>
+<article class="partner partner-clickable" tabindex="0" role="button" data-detail="disneyland-paris"><div class="eyebrow">Partenaire officiel</div><h3>Disneyland Paris</h3><p>Partenariat annoncé avec Starling Group, comprenant des projets de merchandising et des collaborations artistiques volontaires.</p><span class="status confirmed">Partenariat annoncé</span><span class="detail-hint">Voir les détails ↗</span></article>
+<article class="partner partner-clickable" tabindex="0" role="button" data-detail="lisa-collection"><div class="eyebrow">Collaboration annoncée</div><h3>Starling × Lisa — Luxury Collection</h3><p>Collection de mode et d'accessoires en préparation, avec un investissement annoncé de 180 millions d'euros.</p><span class="status confirmed">Collaboration annoncée</span><span class="detail-hint">Voir les détails ↗</span></article>
 </div><p class="section-note">Les demandes de partenariat reçues ne deviennent officielles qu'après validation et annonce explicite.</p></div></section></div>
 <div class="page" id="page-boutique">
 <section class="finance-hero"><div class="section"><div class="eyebrow">Starling Group · Boutique officielle</div><h1>La <i style="color:var(--gold2)">boutique.</i></h1><p>Découvrez prochainement les collections et produits issus des projets Starling Group. Les nouveautés seront présentées ici au fur et à mesure de leur disponibilité.</p></div></section>
@@ -434,6 +446,13 @@ body.dark-mode .theme-toggle{background:#263653;color:#f3dfb8;border-color:#806b
 </div>
 
 </main>
+
+<div class="detail-overlay" id="detailOverlay" aria-hidden="true">
+ <section class="detail-dialog" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+  <button class="detail-close" type="button" id="detailClose" aria-label="Fermer">×</button>
+  <div class="eyebrow" id="detailCategory">Fiche détaillée</div><h2 id="detailTitle"></h2><div id="detailBody"></div>
+ </section>
+</div>
 <footer><span class="footbrand">✦ STARLING GROUP</span><span>Portail de démonstration · Univers fictif</span><span>© 2026 Starling Group</span></footer>
 <script>
 const pages=[...document.querySelectorAll('.page')];
@@ -535,6 +554,22 @@ if(projectFilter){
 
 
 
+
+// Ouverture des fiches détaillées des entreprises et partenariats.
+(function initEntityDetails(){
+ const data={
+  'starling-group':{category:'Maison mère · Entreprise du groupe',title:'Starling Group',body:'<p>Starling Group est la structure fondatrice et la maison mère de l’univers Starling. Il porte la vision globale, les orientations stratégiques et le développement international.</p><h3>Rôle au sein du groupe</h3><ul><li>Définir la stratégie et les priorités de développement.</li><li>Superviser les sociétés officiellement créées et les projets du groupe.</li><li>Développer les partenariats, investissements et opportunités de croissance.</li><li>Coordonner la communication institutionnelle et les initiatives internationales.</li></ul><h3>Organisation actuelle</h3><p>Les deux entreprises officiellement présentées sont Starling Group et sa société dédiée au divertissement, Starling Entertainment.</p><p class="detail-footnote">Fiche de présentation de l’univers Starling Group. Les projets et annonces sont présentés dans le cadre de cette simulation.</p>'},
+  'starling-entertainment':{category:'Filiale · Divertissement et K-pop',title:'Starling Entertainment',body:'<p>Starling Entertainment est le label du groupe consacré à la musique, au développement artistique et aux projets K-pop. Il accompagne la stratégie musicale et la préparation des activités de ses artistes.</p><h3>Artiste au roster</h3><ul><li><strong>ILLIT</strong> — groupe de K-pop composé de YUNAH, MINJU, MOKA, WONHEE et IROHA.</li><li>Acquisition annoncée dans l’univers Starling : 150 millions de dollars.</li></ul><h3>Investissements et projets annoncés</h3><ul><li>Investissement supplémentaire annoncé de 50 millions de dollars pour ILLIT.</li><li>Préparation d’un comeback exclusif sous le label Starling Entertainment.</li><li>Préparation d’une tournée internationale en Europe et en Asie.</li><li>Projet d’ouverture d’un nouveau siège de Starling Entertainment à Séoul.</li></ul><h3>Mission du label</h3><p>Développer l’identité musicale des artistes, préparer leurs sorties, organiser leurs activités internationales et construire des collaborations artistiques adaptées à leurs projets.</p><p class="detail-footnote">Les montants, opérations et annonces sont ceux du scénario Starling Group et ne constituent pas des informations commerciales réelles vérifiées.</p>'},
+  'disneyland-paris':{category:'Partenariat stratégique · Loisirs et divertissement',title:'Starling Group × Disneyland Paris',body:'<p>Partenariat exclusif annoncé pour une durée de cinq ans, renouvelable, entre Starling Group et Disneyland Paris dans l’univers du projet.</p><h3>Axes de collaboration annoncés</h3><ul><li>Présence de produits et de merchandising Starling dans les boutiques Disney participantes, selon les modalités du partenariat.</li><li>Possibilités de collaborations artistiques avec les artistes de Starling Entertainment, uniquement sur une base volontaire.</li><li>Développement d’activations et d’expériences destinées aux visiteurs et aux communautés de fans.</li></ul><h3>Participation et investissement annoncés</h3><p>Le scénario du communiqué présente également un investissement de 5 milliards de dollars pour une participation de 49 % dans Disney, indiqué comme validé par les parties dans cet univers fictif.</p><p class="detail-footnote">Partenariat et opérations décrits selon les annonces du scénario Starling Group ; ils ne doivent pas être interprétés comme une confirmation réelle de Disney ou de Disneyland Paris.</p>'},
+  'lisa-collection':{category:'Collaboration de marque · Mode et accessoires',title:'Starling × Lisa — Luxury Collection',body:'<p>Collection de mode et d’accessoires développée autour de l’identité créative de Lisa et de l’univers Starling : une ligne premium pensée pour associer élégance contemporaine et pièces du quotidien.</p><h3>Investissement annoncé</h3><p><strong>180 millions d’euros</strong> consacrés au développement de la collection dans le scénario.</p><h3>Univers produits envisagé</h3><ul><li>Robes et pièces de prêt-à-porter.</li><li>Vestes et silhouettes premium.</li><li>Sacs et petite maroquinerie.</li><li>Chaussures et accessoires.</li></ul><h3>État du projet</h3><p>La collection est en préparation. Les modèles, noms de produits, prix et calendrier de lancement seront communiqués ultérieurement.</p><p class="detail-footnote">Projet présenté selon les annonces de l’univers Starling Group. La fiche ne vaut pas confirmation d’une commercialisation effective.</p>'}
+ };
+ const overlay=document.getElementById('detailOverlay'),title=document.getElementById('detailTitle'),category=document.getElementById('detailCategory'),body=document.getElementById('detailBody'),close=document.getElementById('detailClose');
+ if(!overlay)return;
+ function openDetail(id){const item=data[id];if(!item)return;title.textContent=item.title;category.textContent=item.category;body.innerHTML=item.body;overlay.classList.add('open');overlay.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';close.focus();}
+ function closeDetail(){overlay.classList.remove('open');overlay.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ document.querySelectorAll('[data-detail]').forEach(card=>{card.addEventListener('click',()=>openDetail(card.dataset.detail));card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openDetail(card.dataset.detail);}});});
+ close.addEventListener('click',closeDetail);overlay.addEventListener('click',e=>{if(e.target===overlay)closeDetail();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&overlay.classList.contains('open'))closeDetail();});
+})();
 </script>
 </body>
 </html><script>
