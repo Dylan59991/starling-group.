@@ -140,6 +140,30 @@ body.dark-mode .release-feature,body.dark-mode .teaser-card{background:#121c2e;b
 body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode .soon-card h3{color:#e7edf7}
 @media(max-width:800px){.home-countdown-wrap{grid-template-columns:1fr;padding:32px 18px 20px}.soon-grid{grid-template-columns:1fr 1fr}.soon-card{padding:16px 13px;min-height:110px}.countdown-digits div{min-width:0}}
 
+
+/* Navigation compacte : rubriques sous Accueil et préférences sous l'engrenage */
+.home-dropdown,.settings-dropdown{position:relative}
+.dropdown-caret{font-size:15px;margin-left:5px;opacity:.75}
+.home-dropdown-menu,.settings-dropdown-menu{display:none;position:absolute;top:calc(100% + 10px);left:0;min-width:245px;padding:9px;background:rgba(255,255,255,.98);border:1px solid var(--line);border-radius:15px;box-shadow:0 18px 42px rgba(16,28,53,.16);z-index:40}
+.home-dropdown:hover .home-dropdown-menu,.home-dropdown:focus-within .home-dropdown-menu,.home-dropdown.open .home-dropdown-menu{display:grid}
+.home-dropdown-menu button,.settings-dropdown-menu button{width:100%;text-align:left;background:transparent;border:0;border-radius:9px;padding:11px 13px;color:#475467;font-size:11px;font-weight:750;cursor:pointer}
+.home-dropdown-menu button:hover,.home-dropdown-menu button.active,.settings-dropdown-menu button:hover{background:#101c35;color:#fff}
+.settings-dropdown-menu{left:auto;right:0;min-width:205px}
+.settings-dropdown-menu button{white-space:nowrap}
+.settings-shortcut{width:42px;height:42px;justify-content:center;padding:0;font-size:19px;border-radius:13px}
+.settings-shortcut span{display:none}
+body.dark-mode .home-dropdown-menu,body.dark-mode .settings-dropdown-menu{background:#121c2e;border-color:#34435b}
+body.dark-mode .home-dropdown-menu button,body.dark-mode .settings-dropdown-menu button{color:#e7edf7}
+body.dark-mode .home-dropdown-menu button:hover,body.dark-mode .home-dropdown-menu button.active,body.dark-mode .settings-dropdown-menu button:hover{background:#e8c98d;color:#101c35}
+@media(max-width:800px){
+ .home-dropdown{width:100%}
+ .home-dropdown-menu{display:grid;position:static;min-width:0;padding:4px 0 4px 13px;border:0;border-radius:0;box-shadow:none;background:transparent}
+ .home-dropdown-menu button{padding:9px 12px}
+ .settings-dropdown{margin-left:auto}
+ .settings-dropdown-menu{top:calc(100% + 8px);right:0}
+ .settings-shortcut{width:40px;height:40px;margin-left:0}
+ body.dark-mode .home-dropdown-menu{background:transparent}
+}
 </style>
 </head>
 <body>
@@ -147,7 +171,9 @@ body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode
 <header><nav class="nav">
 <a class="brand" href="#" aria-label="Accueil Starling Group" onclick="showPage('home');return false"><span class="sigil">S</span><span>STARLING GROUP</span></a>
 <div class="navlinks" id="navlinks">
-<button class="active" data-page="home">Accueil</button>
+<div class="home-dropdown">
+<button class="active home-trigger" data-page="home" id="homeMenuBtn" aria-haspopup="true">Accueil <span class="dropdown-caret">⌄</span></button>
+<div class="home-dropdown-menu" id="homeDropdownMenu" aria-label="Navigation du site">
 <button data-page="companies">Entreprises</button>
 <button data-page="boutique">Boutique</button>
 <button data-page="artists">Artistes</button>
@@ -158,12 +184,16 @@ body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode
 <button data-page="communications">Communication</button>
 <button data-page="partnership-requests">Demandes de partenariat</button>
 <button data-page="acquisition-requests">Demandes de rachat</button>
-<button data-page="settings">Paramètres</button>
-
 </div>
-
-<button class="settings-shortcut" id="settingsQuickBtn" type="button" data-page="settings" aria-label="Ouvrir les paramètres">⚙️ <span id="settingsQuickLabel">Paramètres</span></button>
-<button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">🌙 Mode sombre</button>
+</div>
+</div>
+<div class="settings-dropdown">
+<button class="settings-shortcut" id="settingsQuickBtn" type="button" aria-label="Ouvrir le menu des paramètres" aria-expanded="false">⚙️</button>
+<div class="settings-dropdown-menu" id="settingsDropdownMenu">
+<button type="button" data-page="settings" id="settingsMenuItem">⚙️ <span id="settingsQuickLabel">Paramètres</span></button>
+<button type="button" id="themeToggle" aria-pressed="false">🌙 Mode sombre</button>
+</div>
+</div>
 <button class="menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
 </nav></header>
 <main>
@@ -577,9 +607,28 @@ body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode
 <script>
 const pages=[...document.querySelectorAll('.page')];
 const navButtons=[...document.querySelectorAll('[data-page]')];
-function showPage(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('navlinks').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
+function showPage(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('navlinks').classList.remove('show');document.querySelector('.settings-dropdown')?.classList.remove('open');document.getElementById('settingsQuickBtn')?.setAttribute('aria-expanded','false');document.querySelector('.home-dropdown')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
+const settingsDropdown=document.querySelector('.settings-dropdown');
+const settingsQuickBtn=document.getElementById('settingsQuickBtn');
+if(settingsDropdown&&settingsQuickBtn){
+ settingsQuickBtn.addEventListener('click',e=>{
+  e.stopPropagation();
+  const open=settingsDropdown.classList.toggle('open');
+  settingsQuickBtn.setAttribute('aria-expanded',String(open));
+ });
+ document.addEventListener('click',e=>{
+  if(!settingsDropdown.contains(e.target)){settingsDropdown.classList.remove('open');settingsQuickBtn.setAttribute('aria-expanded','false');}
+ });
+}
+const homeDropdown=document.querySelector('.home-dropdown');
+const homeMenuBtn=document.getElementById('homeMenuBtn');
+if(homeDropdown&&homeMenuBtn){
+ homeMenuBtn.addEventListener('click',e=>{
+  if(window.matchMedia('(max-width: 800px)').matches){e.preventDefault();homeDropdown.classList.toggle('open');}
+ });
+}
 // Paramètres du portail : langue et apparence, mémorisés sur cet appareil.
 (function initSiteSettings(){
  const languageSelect=document.getElementById('languageSelect');
