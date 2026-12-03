@@ -890,3 +890,30 @@ if(projectFilter){
  $('ai-logout-btn')?.addEventListener('click',()=>{pin='';$('ai-pin').value='';$('ai-console').hidden=true;$('ai-login').hidden=false;$('ai-login-status').textContent='Session fermée.';});
 })();
 </script>
+
+<script>
+(function addStarlingAcceptButtons(){
+ document.querySelectorAll('#social-content .comment').forEach((comment,index)=>{
+  const area=comment.querySelector('.idea-moderation');
+  if(!area||area.querySelector('.accept-starling-ai'))return;
+  const id=comment.dataset.commentId||('community-idea-'+index);
+  const btn=document.createElement('button');btn.type='button';btn.className='accept-starling-ai pending';btn.textContent='✓ Accepter pour Starling AI';
+  try{if(localStorage.getItem('starling-ai-accepted-'+id)==='true'){btn.disabled=true;btn.textContent='✓ Idée déjà acceptée';}}catch(e){}
+  btn.addEventListener('click',async()=>{
+   const pin=window.prompt('Code administrateur Starling AI :');if(!pin)return;
+   const post=comment.closest('.post');
+   const context=post?.querySelector('h3')?.textContent||'Suggestion communautaire';
+   const author=comment.querySelector('strong')?.textContent||'Visiteur';
+   const description=comment.querySelector('p')?.textContent||comment.textContent;
+   btn.disabled=true;btn.textContent='Envoi…';
+   try{
+    const response=await fetch('/.netlify/functions/starling-ai',{method:'POST',headers:{'Content-Type':'application/json','x-starling-admin':pin},body:JSON.stringify({action:'queue',title:context.slice(0,100),idea:'Idée proposée par '+author+'\\n\\n'+description})});
+    const result=await response.json();if(!response.ok)throw new Error(result.error||'Échec de l’envoi');
+    try{localStorage.setItem('starling-ai-accepted-'+id,'true');}catch(e){}
+    btn.textContent='✓ Acceptée · tâche #'+result.number;
+   }catch(error){btn.disabled=false;btn.textContent='✓ Accepter pour Starling AI';window.alert(error.message);}
+  });
+  area.prepend(btn);
+ });
+})();
+</script>
