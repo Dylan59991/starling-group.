@@ -140,31 +140,6 @@ body.dark-mode .release-feature,body.dark-mode .teaser-card{background:#121c2e;b
 body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode .soon-card h3{color:#e7edf7}
 @media(max-width:800px){.home-countdown-wrap{grid-template-columns:1fr;padding:32px 18px 20px}.soon-grid{grid-template-columns:1fr 1fr}.soon-card{padding:16px 13px;min-height:110px}.countdown-digits div{min-width:0}}
 
-/* Starling AI — espace administrateur */
-.ai-shortcut{border-color:#d8c49f!important;background:#f8f5ef!important;color:#263653!important}.ai-shortcut:hover{background:#eee5d6!important}
-.ai-nav{border:1px solid #d8c49f!important;background:#f8f5ef!important;color:#263653!important}
-.ai-shell{max-width:1050px;margin:auto}
-.ai-hero{background:linear-gradient(120deg,#101c35,#263b61);color:#fff;border-radius:22px;padding:30px;margin-bottom:22px}
-.ai-hero h2{font:clamp(30px,5vw,46px) var(--serif);font-weight:400;margin:8px 0;color:#fff}
-.ai-hero p{color:rgba(255,255,255,.75);max-width:700px;font-size:13px}
-.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ai-card{background:#fff;border:1px solid var(--line);border-radius:17px;padding:22px;box-shadow:0 8px 24px rgba(16,28,53,.04)}
-.ai-card h3{font:23px var(--serif);font-weight:400;color:var(--navy);margin:0 0 12px}
-.ai-field{display:grid;gap:7px;margin:12px 0}.ai-field label{font-size:11px;font-weight:800;color:var(--navy)}
-.ai-field input,.ai-field textarea{width:100%;border:1px solid #d6dbe4;border-radius:10px;padding:11px 12px;font:13px var(--sans);background:#fff;color:#111827}
-.ai-field textarea{min-height:100px;resize:vertical}
-.ai-btn{border:0;border-radius:999px;background:#101c35;color:#fff;padding:11px 17px;font-size:11px;font-weight:800;cursor:pointer}
-.ai-btn.gold{background:#946d36}.ai-btn:disabled{opacity:.55;cursor:wait}
-.ai-status{font-size:11px;color:var(--muted);margin-top:10px;white-space:pre-wrap}
-.ai-queue{display:grid;gap:10px}.ai-queue-item{border:1px solid var(--line);border-radius:12px;padding:13px}.ai-queue-item strong{display:block;color:var(--navy);font-size:12px}.ai-queue-item small{color:var(--muted);font-size:10px}
-.ai-lock{max-width:480px;margin:20px auto}
-.ai-pill{display:inline-block;padding:6px 10px;border-radius:99px;background:#f4efe6;color:#80602f;font-size:9px;font-weight:800;letter-spacing:.08em}
-body.dark-mode .ai-card{background:#121c2e;border-color:#29364b}
-body.dark-mode .ai-card h3,body.dark-mode .ai-field label,body.dark-mode .ai-queue-item strong{color:#e7edf7}
-body.dark-mode .ai-field input,body.dark-mode .ai-field textarea{background:#0d1728;color:#edf1f7;border-color:#34435b}
-body.dark-mode .ai-queue-item{border-color:#34435b}
-@media(max-width:800px){.ai-grid{grid-template-columns:1fr}.ai-hero{padding:23px}}
-
 </style>
 </head>
 <body>
@@ -184,9 +159,9 @@ body.dark-mode .ai-queue-item{border-color:#34435b}
 <button data-page="partnership-requests">Demandes de partenariat</button>
 <button data-page="acquisition-requests">Demandes de rachat</button>
 <button data-page="settings">Paramètres</button>
-<button data-page="starling-ai" class="ai-nav">🤖 Starling AI</button>
+
 </div>
-<button class="settings-shortcut ai-shortcut" id="starlingAIQuickBtn" type="button" data-page="starling-ai" aria-label="Ouvrir Starling AI">🤖 <span>Starling AI</span></button>
+
 <button class="settings-shortcut" id="settingsQuickBtn" type="button" data-page="settings" aria-label="Ouvrir les paramètres">⚙️ <span id="settingsQuickLabel">Paramètres</span></button>
 <button class="theme-toggle" id="themeToggle" type="button" aria-pressed="false">🌙 Mode sombre</button>
 <button class="menu" id="menuBtn" aria-label="Ouvrir le menu">☰</button>
@@ -589,49 +564,6 @@ body.dark-mode .ai-queue-item{border-color:#34435b}
 </section>
 </div>
 
-<div class="page" id="page-starling-ai">
-<section class="section">
- <div class="ai-shell">
-  <div class="ai-hero"><span class="ai-pill">ADMINISTRATEUR UNIQUEMENT</span><h2>STARLING AI</h2><p>Centre de développement intelligent de Starling Group. Les idées acceptées deviennent des tâches, sont analysées et préparées dans un environnement isolé avant toute publication.</p></div>
-  <div id="ai-login" class="ai-card ai-lock">
-   <h3>Connexion administrateur</h3>
-   <p class="artist-roster-note">Entre le code administrateur configuré dans les variables sécurisées Netlify. Il ne sera pas enregistré dans le site.</p>
-   <div class="ai-field"><label for="ai-pin">Code administrateur</label><input id="ai-pin" type="password" autocomplete="current-password" placeholder="Code administrateur"></div>
-   <button class="ai-btn" id="ai-login-btn" type="button">Accéder à Starling AI</button><div class="ai-status" id="ai-login-status" role="status"></div>
-  </div>
-  <div id="ai-console" hidden>
-   <div class="ai-grid">
-    <article class="ai-card">
-     <h3>Nouvelle tâche de développement</h3>
-     <p class="artist-roster-note">Accepte une idée du site pour l'ajouter à la file de travail de l'IA.</p>
-     <div class="ai-field"><label for="ai-idea-title">Titre de l'idée</label><input id="ai-idea-title" maxlength="120" placeholder="Ex. Ajouter un espace investisseurs"></div>
-     <div class="ai-field"><label for="ai-idea-body">Description et résultat attendu</label><textarea id="ai-idea-body" maxlength="5000" placeholder="Décris ce que Starling AI doit développer…"></textarea></div>
-     <button class="ai-btn gold" id="ai-accept-btn" type="button">✓ Accepter l'idée et créer la tâche</button>
-     <div class="ai-status" id="ai-queue-status" role="status"></div>
-    </article>
-    <article class="ai-card">
-     <h3>Analyse IA</h3>
-     <p class="artist-roster-note">L'IA transforme une tâche en plan technique. Cette première version ne modifie pas encore le site en production.</p>
-     <button class="ai-btn" id="ai-refresh-btn" type="button">Actualiser la file GitHub</button>
-     <div class="ai-status" id="ai-list-status" role="status"></div>
-     <div class="ai-queue" id="ai-queue-list"></div>
-    </article>
-   </div>
-   <article class="ai-card" style="margin-top:16px">
-    <h3>Cycle de développement sécurisé</h3>
-    <div class="ai-grid">
-     <div><span class="ai-pill">ÉTAPE 1</span><p class="artist-roster-note">Idée acceptée et enregistrée comme tâche GitHub.</p></div>
-     <div><span class="ai-pill">ÉTAPE 2</span><p class="artist-roster-note">Analyse IA et préparation du plan technique.</p></div>
-     <div><span class="ai-pill">ÉTAPE 3</span><p class="artist-roster-note">À connecter : branche et prévisualisation de test isolée.</p></div>
-     <div><span class="ai-pill">ÉTAPE 4</span><p class="artist-roster-note">À connecter : tests automatisés, corrections et validation avant publication.</p></div>
-    </div>
-   </article>
-   <p class="disclaimer">Sécurité : aucune clé API n'est stockée dans cette page. La publication sur le site officiel reste désactivée tant que les tests, les permissions GitHub et les secrets serveur ne sont pas configurés.</p>
-   <button class="ai-btn" id="ai-logout-btn" type="button">Déconnexion</button>
-  </div>
- </div>
-</section>
-</div>
 
 </main>
 
@@ -809,113 +741,4 @@ if(projectFilter){
 })();
 </script>
 </body>
-</html><script>
-const pages=[...document.querySelectorAll('.page')];
-const navButtons=[...document.querySelectorAll('[data-page]')];
-function showPage(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('navlinks').classList.remove('show');window.scrollTo({top:0,behavior:'smooth'});}
-navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
-document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
-// Système de likes local : chaque visiteur peut aimer / retirer son like.
-function initCommentLikes(){
-  document.querySelectorAll('.comment').forEach((comment,index)=>{
-    const id=comment.dataset.commentId || `comment-${index+1}`;
-    if(comment.querySelector('.like-btn')) return;
-    const actions=document.createElement('div'); actions.className='comment-actions';
-    const button=document.createElement('button'); button.type='button'; button.className='like-btn';
-    button.setAttribute('aria-label','Aimer ce commentaire');
-    const heart=document.createElement('span'); heart.className='heart'; heart.textContent='♡';
-    const label=document.createElement('span'); label.textContent="J’aime";
-    const count=document.createElement('span'); count.className='like-count';
-    let liked=false,likes=0;
-    try{likes=Number(localStorage.getItem('starling-likes-count-'+id)||0);liked=localStorage.getItem('starling-liked-'+id)==='true';}catch(e){}
-    count.textContent=String(likes);
-    if(liked){button.classList.add('liked');button.setAttribute('aria-pressed','true');heart.textContent='♥';}else{button.setAttribute('aria-pressed','false');}
-    button.append(heart,label,count);
-    button.addEventListener('click',()=>{
-      liked=!liked; likes=Math.max(0,likes+(liked?1:-1));
-      button.classList.toggle('liked',liked);button.setAttribute('aria-pressed',String(liked));heart.textContent=liked?'♥':'♡';count.textContent=String(likes);
-      try{localStorage.setItem('starling-liked-'+id,String(liked));localStorage.setItem('starling-likes-count-'+id,String(likes));}catch(e){}
-    });
-    actions.append(button);comment.append(actions);
-  });
-}
-initCommentLikes();
-
-// Filtrer les suggestions communautaires par projet.
-const projectFilter=document.getElementById('projectFilter');
-if(projectFilter){
-  projectFilter.addEventListener('change',()=>{
-    const selected=projectFilter.value;
-    document.querySelectorAll('#social-content .post').forEach(post=>{
-      post.hidden=selected!=='all' && post.dataset.project!==selected;
-    });
-  });
-}
-
-</script>
-</body>
 </html>
-
-<script>
-(function(){
- const endpoint='/.netlify/functions/starling-ai';
- let pin='';
- const $=id=>document.getElementById(id);
- async function api(action,payload={}){
-  const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json','x-starling-admin':pin},body:JSON.stringify({action,...payload})});
-  const data=await res.json().catch(()=>({error:'Réponse serveur illisible'}));
-  if(!res.ok)throw new Error(data.error||'Erreur serveur');
-  return data;
- }
- $('ai-login-btn')?.addEventListener('click',async()=>{
-  pin=$('ai-pin').value.trim();$('ai-login-status').textContent='Vérification…';
-  try{const r=await api('status');$('ai-login').hidden=true;$('ai-console').hidden=false;$('ai-login-status').textContent='';$('ai-list-status').textContent=r.message||'Connexion sécurisée.';loadQueue();}
-  catch(e){pin='';$('ai-login-status').textContent=e.message;}
- });
- async function loadQueue(){
-  $('ai-list-status').textContent='Chargement de la file…';
-  try{const r=await api('list');const list=$('ai-queue-list');list.innerHTML='';
-   if(!r.items?.length){list.textContent='Aucune idée acceptée pour le moment.';}
-   (r.items||[]).forEach(item=>{const el=document.createElement('div');el.className='ai-queue-item';const title=document.createElement('strong');title.textContent=item.title;const meta=document.createElement('small');meta.textContent='Tâche #'+item.number+' · '+item.state;const body=document.createElement('p');body.textContent=item.body||'';body.style.fontSize='11px';const analyze=document.createElement('button');analyze.type='button';analyze.className='ai-btn';analyze.textContent='Analyser avec l’IA';const analysis=document.createElement('p');analysis.className='ai-status';analyze.addEventListener('click',async()=>{analyze.disabled=true;analysis.textContent='Analyse IA en cours…';try{const result=await api('analyze',{idea:item.title+'\\n\\n'+item.body});analysis.textContent=result.analysis||'Analyse terminée.';}catch(error){analysis.textContent=error.message;}finally{analyze.disabled=false;}});el.append(title,meta,body,analyze,analysis);list.append(el);});
-   $('ai-list-status').textContent=(r.items?.length||0)+' tâche(s) trouvée(s).';
-  }catch(e){$('ai-list-status').textContent=e.message;}
- }
- $('ai-refresh-btn')?.addEventListener('click',loadQueue);
- $('ai-accept-btn')?.addEventListener('click',async()=>{
-  const title=$('ai-idea-title').value.trim(),body=$('ai-idea-body').value.trim();
-  if(!title||!body){$('ai-queue-status').textContent='Renseigne un titre et une description.';return;}
-  $('ai-accept-btn').disabled=true;$('ai-queue-status').textContent='Enregistrement de la tâche…';
-  try{const r=await api('queue',{title,idea:body});$('ai-queue-status').textContent='Idée acceptée : tâche GitHub #'+r.number+' créée.';$('ai-idea-title').value='';$('ai-idea-body').value='';loadQueue();}
-  catch(e){$('ai-queue-status').textContent=e.message;}
-  finally{$('ai-accept-btn').disabled=false;}
- });
- $('ai-logout-btn')?.addEventListener('click',()=>{pin='';$('ai-pin').value='';$('ai-console').hidden=true;$('ai-login').hidden=false;$('ai-login-status').textContent='Session fermée.';});
-})();
-</script>
-
-<script>
-(function addStarlingAcceptButtons(){
- document.querySelectorAll('#social-content .comment').forEach((comment,index)=>{
-  const area=comment.querySelector('.idea-moderation');
-  if(!area||area.querySelector('.accept-starling-ai'))return;
-  const id=comment.dataset.commentId||('community-idea-'+index);
-  const btn=document.createElement('button');btn.type='button';btn.className='accept-starling-ai pending';btn.textContent='✓ Accepter pour Starling AI';
-  try{if(localStorage.getItem('starling-ai-accepted-'+id)==='true'){btn.disabled=true;btn.textContent='✓ Idée déjà acceptée';}}catch(e){}
-  btn.addEventListener('click',async()=>{
-   const pin=window.prompt('Code administrateur Starling AI :');if(!pin)return;
-   const post=comment.closest('.post');
-   const context=post?.querySelector('h3')?.textContent||'Suggestion communautaire';
-   const author=comment.querySelector('strong')?.textContent||'Visiteur';
-   const description=comment.querySelector('p')?.textContent||comment.textContent;
-   btn.disabled=true;btn.textContent='Envoi…';
-   try{
-    const response=await fetch('/.netlify/functions/starling-ai',{method:'POST',headers:{'Content-Type':'application/json','x-starling-admin':pin},body:JSON.stringify({action:'queue',title:context.slice(0,100),idea:'Idée proposée par '+author+'\\n\\n'+description})});
-    const result=await response.json();if(!response.ok)throw new Error(result.error||'Échec de l’envoi');
-    try{localStorage.setItem('starling-ai-accepted-'+id,'true');}catch(e){}
-    btn.textContent='✓ Acceptée · tâche #'+result.number;
-   }catch(error){btn.disabled=false;btn.textContent='✓ Accepter pour Starling AI';window.alert(error.message);}
-  });
-  area.prepend(btn);
- });
-})();
-</script>
