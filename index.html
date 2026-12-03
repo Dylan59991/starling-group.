@@ -874,7 +874,7 @@ if(projectFilter){
   $('ai-list-status').textContent='Chargement de la file…';
   try{const r=await api('list');const list=$('ai-queue-list');list.innerHTML='';
    if(!r.items?.length){list.textContent='Aucune idée acceptée pour le moment.';}
-   (r.items||[]).forEach(item=>{const el=document.createElement('div');el.className='ai-queue-item';const title=document.createElement('strong');title.textContent=item.title;const meta=document.createElement('small');meta.textContent='Tâche #'+item.number+' · '+item.state;const body=document.createElement('p');body.textContent=item.body||'';body.style.fontSize='11px';el.append(title,meta,body);list.append(el);});
+   (r.items||[]).forEach(item=>{const el=document.createElement('div');el.className='ai-queue-item';const title=document.createElement('strong');title.textContent=item.title;const meta=document.createElement('small');meta.textContent='Tâche #'+item.number+' · '+item.state;const body=document.createElement('p');body.textContent=item.body||'';body.style.fontSize='11px';const analyze=document.createElement('button');analyze.type='button';analyze.className='ai-btn';analyze.textContent='Analyser avec l’IA';const analysis=document.createElement('p');analysis.className='ai-status';analyze.addEventListener('click',async()=>{analyze.disabled=true;analysis.textContent='Analyse IA en cours…';try{const result=await api('analyze',{idea:item.title+'\\n\\n'+item.body});analysis.textContent=result.analysis||'Analyse terminée.';}catch(error){analysis.textContent=error.message;}finally{analyze.disabled=false;}});el.append(title,meta,body,analyze,analysis);list.append(el);});
    $('ai-list-status').textContent=(r.items?.length||0)+' tâche(s) trouvée(s).';
   }catch(e){$('ai-list-status').textContent=e.message;}
  }
