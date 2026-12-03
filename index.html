@@ -123,6 +123,22 @@ body.dark-mode .detail-dialog{background:#121c2e;color:#edf1f7;border-color:#806
 .music-timeline{max-width:820px;margin:auto;border-left:1px solid #d8c49f;padding-left:28px}.music-step{position:relative;display:flex;align-items:center;gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}.music-step:last-child{border-bottom:0}.step-dot{position:absolute;left:-34px;width:11px;height:11px;border-radius:50%;background:#c9b48e;border:2px solid var(--bg);box-shadow:0 0 0 1px #c9b48e}.music-step>div{flex:1}.music-step small{font-size:8px;color:#946d36;font-weight:800;letter-spacing:.16em}.music-step h3{font:21px Georgia,serif;color:var(--navy);font-weight:400;margin:4px 0}.music-step p{font-size:11px;color:var(--muted);margin:0}.step-state{font-size:8px;text-transform:uppercase;letter-spacing:.1em;font-weight:800;color:#7a8494}.step-state.active{color:#287a5b}
 body.dark-mode .release-feature,body.dark-mode .teaser-card{background:#121c2e;border-color:#29364b}body.dark-mode .release-info h3,body.dark-mode .release-facts strong,body.dark-mode .teaser-caption strong,body.dark-mode .music-step h3{color:#e7edf7}body.dark-mode .release-info p,body.dark-mode .release-facts small,body.dark-mode .teaser-caption small,body.dark-mode .music-step p{color:#aab5c5}body.dark-mode .teaser-lock{background:#26344a;color:#e8c98d}
 @media(max-width:800px){.release-feature{grid-template-columns:1fr}.release-art{min-height:270px}.teaser-grid{grid-template-columns:1fr}.teaser-visual{aspect-ratio:16/9;min-height:180px}.release-facts{grid-template-columns:1fr}.music-step{align-items:flex-start}.step-state{padding-top:14px}}
+
+.home-countdown-wrap{max-width:1180px;margin:0 auto;padding:52px 24px 28px;display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.home-countdown{background:linear-gradient(135deg,#101a2d,#263650);color:#fff;padding:34px;border:1px solid rgba(201,180,142,.45);text-align:center}
+.home-countdown h2{font:clamp(27px,4vw,40px) Georgia,serif;font-weight:400;margin:12px 0}
+.home-countdown h2 i{color:#e8c98d}.home-countdown>p{color:#cbd2df;font-size:13px}
+.countdown-digits{display:flex;justify-content:center;gap:clamp(9px,2vw,24px);margin:25px 0}
+.countdown-digits div{min-width:55px}.countdown-digits strong{display:block;font:clamp(30px,5vw,48px) Georgia,serif;color:#e8c98d;font-weight:400;font-variant-numeric:tabular-nums}
+.countdown-digits span{display:block;font-size:8px;letter-spacing:.14em;color:#d4dbea;margin-top:6px}
+.home-countdown>small{font-size:9px;color:#aeb9ca}
+.soon-grid{display:grid;grid-template-columns:1fr;gap:14px}
+.soon-card{background:var(--surface,#f6f3ed);border:1px solid var(--line);padding:22px 24px;display:flex;flex-direction:column;justify-content:center;min-height:120px}
+.soon-card>span{font-size:9px;letter-spacing:.16em;color:#9a7744;font-weight:800}
+.soon-card h3{font:clamp(22px,3vw,30px) Georgia,serif;color:var(--navy);font-weight:400;margin:10px 0 5px}
+.soon-card p{font-size:11px;color:var(--muted);margin:0}
+body.dark-mode .soon-card{background:#121c2e;border-color:#29364b}body.dark-mode .soon-card h3{color:#e7edf7}
+@media(max-width:800px){.home-countdown-wrap{grid-template-columns:1fr;padding:32px 18px 20px}.soon-grid{grid-template-columns:1fr 1fr}.soon-card{padding:16px 13px;min-height:110px}.countdown-digits div{min-width:0}}
 </style>
 </head>
 <body>
@@ -154,6 +170,24 @@ body.dark-mode .release-feature,body.dark-mode .teaser-card{background:#121c2e;b
 <h1>The art of<br><span>building tomorrow.</span></h1>
 <p>Bienvenue chez Starling Group. Une vision internationale, des ambitions fortes et des partenariats tournés vers l'avenir.</p>
 </div><div class="hero-note">Excellence · Vision · Influence</div></section>
+<section class="home-countdown-wrap">
+  <div class="home-countdown">
+    <div class="eyebrow">Starling Group · Prochaine révélation</div>
+    <h2>Le compte à rebours <i>est lancé.</i></h2>
+    <p>Une nouvelle annonce sera dévoilée dans :</p>
+    <div class="countdown-digits" aria-live="polite">
+      <div><strong id="home-countdown-days">02</strong><span>JOURS</span></div>
+      <div><strong id="home-countdown-hours">00</strong><span>HEURES</span></div>
+      <div><strong id="home-countdown-minutes">00</strong><span>MINUTES</span></div>
+      <div><strong id="home-countdown-seconds">00</strong><span>SECONDES</span></div>
+    </div>
+    <small>Fin du compte à rebours : 5 décembre 2026 · 01:24 (heure de Paris)</small>
+  </div>
+  <div class="soon-grid">
+    <article class="soon-card"><span>📁📁 &amp; SOON</span><h3>BABYMONSTER</h3><p>Une prochaine actualité à découvrir.</p></article>
+    <article class="soon-card"><span>📁📁 &amp; SOON</span><h3>NewJeans</h3><p>Une prochaine actualité à découvrir.</p></article>
+  </div>
+</section>
 <div class="ticker"><span>Une vision internationale</span><span>Des ambitions durables</span><span>Une croissance responsable</span></div>
 <section><div class="section">
 <div class="section-head"><div><div class="eyebrow">01 — Présentation</div><h2>Une vision. <i>Un groupe.</i></h2></div><p>Bienvenue dans l'univers de Starling Group.</p></div>
@@ -611,6 +645,24 @@ function initCommentLikes(){
     actions.append(button);comment.append(actions);
   });
 }
+// Compte à rebours fixe de la révélation (heure de Paris).
+(function(){
+ const deadline=new Date('2026-12-05T00:24:00Z').getTime();
+ const fields={days:document.getElementById('home-countdown-days'),hours:document.getElementById('home-countdown-hours'),minutes:document.getElementById('home-countdown-minutes'),seconds:document.getElementById('home-countdown-seconds')};
+ if(!fields.days)return;
+ function updateCountdown(){
+  let remaining=Math.max(0,deadline-Date.now());
+  const days=Math.floor(remaining/86400000);remaining%=86400000;
+  const hours=Math.floor(remaining/3600000);remaining%=3600000;
+  const minutes=Math.floor(remaining/60000);remaining%=60000;
+  const seconds=Math.floor(remaining/1000);
+  fields.days.textContent=String(days).padStart(2,'0');
+  fields.hours.textContent=String(hours).padStart(2,'0');
+  fields.minutes.textContent=String(minutes).padStart(2,'0');
+  fields.seconds.textContent=String(seconds).padStart(2,'0');
+ }
+ updateCountdown();setInterval(updateCountdown,1000);
+})();
 initCommentLikes();
 
 function initIdeaModeration(){
