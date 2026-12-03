@@ -218,6 +218,17 @@ body.dark-mode .detail-dialog h2,body.dark-mode .detail-dialog h3{color:#f0d79a}
 body.dark-mode .detail-dialog p,body.dark-mode .detail-dialog ul{color:#d0c5b1}
 body.dark-mode .detail-close{background:#211a0e;color:#f0d79a;border-color:#806438}
 
+
+/* Correctif menu paramètres : ouverture au clic sur l'engrenage */
+.settings-dropdown.open .settings-dropdown-menu,
+.settings-dropdown:focus-within .settings-dropdown-menu{display:grid}
+.settings-dropdown{z-index:1000}
+.settings-dropdown-menu{z-index:1001;pointer-events:auto}
+.settings-dropdown-menu button{display:block;position:relative;z-index:1;cursor:pointer}
+.settings-dropdown-menu button[data-page="settings"]{color:var(--ink,#f4ead7)}
+.settings-dropdown-menu button[data-page="settings"]:focus-visible,
+.settings-dropdown-menu button#themeToggle:focus-visible{outline:2px solid #d6b36c;outline-offset:2px}
+
 </style>
 </head>
 <body>
