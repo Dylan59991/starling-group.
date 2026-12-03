@@ -164,6 +164,60 @@ body.dark-mode .home-dropdown-menu button:hover,body.dark-mode .home-dropdown-me
  .settings-shortcut{width:40px;height:40px;margin-left:0}
  body.dark-mode .home-dropdown-menu{background:transparent}
 }
+
+/* Identité visuelle Starling : noir profond et or */
+:root{--bg:#090909;--paper:#151412;--ink:#f4efe4;--navy:#0b0b0a;--navy2:#171512;--accent:#c6a15b;--accent2:#f0d79a;--muted:#c0b7a5;--line:#393124;--soft:#211c13;--green:#80c5a1;--red:#e18b82}
+body{background:#090909;color:#f4efe4}
+header{background:rgba(9,9,9,.96);border-bottom:1px solid #6f562d;box-shadow:0 8px 28px rgba(0,0,0,.4)}
+.brand{color:#f0d79a}.sigil{background:linear-gradient(145deg,#080808,#302411);color:#f0d79a;border:1px solid #9a773c}
+.navlinks button{color:#e5dcc9}.navlinks button:hover,.navlinks button.active{background:#c6a15b;color:#100d08;box-shadow:0 5px 16px rgba(198,161,91,.2)}
+.ticker{background:#12110f;border-color:#514027}.ticker span{color:#f0d79a}
+.section-head h2,.intro-copy h3{color:#f0d79a}.section-head h2 i{color:#c6a15b}
+.dark-band{background:#11100e;border-color:#4b3b22}
+.entity,.partner,.finance-card,.post,.comm-card,.deal-card,.idea-filter,.feed-empty,.site-invite,.settings-card,.release-feature,.teaser-card{background:#151412;border-color:#514027;color:#f4efe4;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.entity h3,.partner h3,.finance-card h3,.post h3,.post-top strong,.comm-card h3,.comm-card h4,.deal-card h3,.deal-card h4,.feed-empty h3,.settings-card h3,.settings-card label,.release-info h3,.release-facts strong,.teaser-caption strong,.music-step h3,.soon-card h3{color:#f0d79a}
+.entity p,.partner p,.post p,.comment p,.comm-card p,.comm-card li,.deal-desc,.deal-card>p:last-of-type,.intro-copy p,.section-head p,.feed-empty p,.settings-card p,.release-info p,.teaser-caption small,.music-step p,.soon-card p{color:#c0b7a5}
+.comment,.featured-post .comment,.ledger-row{border-color:#393124}
+.ledger-row span:first-child,.bar-label{color:#c0b7a5}
+.idea-filter label{color:#f0d79a}
+.idea-filter select,.settings-select,input,textarea,select{background:#0d0c0a;color:#f4efe4;border:1px solid #6f562d}
+.like-btn,.idea-moderation button,.setting-choice{background:#211c13;border-color:#6f562d;color:#f0d79a}
+.like-btn:hover,.idea-moderation button:hover,.setting-choice.active{background:#c6a15b;color:#100d08;border-color:#c6a15b}
+.settings-icon{background:#302411;color:#f0d79a}
+.site-invite{background:linear-gradient(135deg,#17130d,#211a0e);border-color:#806438}
+.site-invite strong{color:#f0d79a}.site-invite button{background:#c6a15b;color:#100d08}
+.status{background:#302411;color:#f0d79a}.status.confirmed{background:#173326;color:#a8e0bf}
+.section-note,.disclaimer{color:#b9ad98}
+footer{background:#050505;border-top:1px solid #6f562d;color:#c0b7a5}footer .footbrand{color:#f0d79a}
+.home-dropdown-menu,.settings-dropdown-menu{background:#151412;border-color:#6f562d}
+.home-dropdown-menu button,.settings-dropdown-menu button{color:#eee3cf}
+.home-dropdown-menu button:hover,.home-dropdown-menu button.active,.settings-dropdown-menu button:hover{background:#c6a15b;color:#100d08}
+.settings-shortcut{background:#17130d;color:#f0d79a;border-color:#806438}
+.settings-shortcut:hover,.settings-shortcut.active{background:#c6a15b;color:#100d08;border-color:#c6a15b}
+.theme-toggle{background:#17130d;color:#f0d79a;border-color:#806438}
+.theme-toggle:hover{background:#c6a15b;color:#100d08}
+.release-feature{background:linear-gradient(145deg,#171512,#211a0e)}
+.teaser-lock,.post-tags span{background:#302411;color:#f0d79a}
+.music-timeline{border-color:#806438}.step-dot{background:#c6a15b;box-shadow:0 0 0 1px #c6a15b}
+.soon-card{background:#151412;border-color:#514027}.soon-card>span{color:#e1bd79}
+/* Le mode sombre conserve le noir et or, sans panneaux blancs ni texte pâle illisible */
+body.dark-mode{--bg:#050505;--paper:#10100f;--ink:#f8f2e6;--navy:#f0d79a;--navy2:#e4d3ad;--muted:#d0c5b1;--line:#493a23;--soft:#17130d;background:#050505;color:#f8f2e6}
+body.dark-mode header{background:rgba(5,5,5,.98);border-bottom-color:#806438}
+body.dark-mode .ticker,body.dark-mode .entity,body.dark-mode .partner,body.dark-mode .finance-card,body.dark-mode .post,body.dark-mode .comm-card,body.dark-mode .deal-card,body.dark-mode .idea-filter,body.dark-mode .feed-empty,body.dark-mode .site-invite,body.dark-mode .settings-card,body.dark-mode .release-feature,body.dark-mode .teaser-card,body.dark-mode .soon-card{background:#10100f!important;border-color:#493a23!important;color:#f8f2e6!important}
+body.dark-mode .dark-band{background:#090909;border-color:#493a23}
+body.dark-mode .entity h3,body.dark-mode .partner h3,body.dark-mode .finance-card h3,body.dark-mode .post h3,body.dark-mode .post-top strong,body.dark-mode .comm-card h3,body.dark-mode .comm-card h4,body.dark-mode .deal-card h3,body.dark-mode .deal-card h4,body.dark-mode .feed-empty h3,body.dark-mode .intro-copy h3,body.dark-mode .section-head h2,body.dark-mode .settings-card h3,body.dark-mode .settings-card label,body.dark-mode .release-info h3,body.dark-mode .release-facts strong,body.dark-mode .teaser-caption strong,body.dark-mode .music-step h3,body.dark-mode .soon-card h3{color:#f0d79a!important}
+body.dark-mode .entity p,body.dark-mode .partner p,body.dark-mode .post p,body.dark-mode .comment p,body.dark-mode .comm-card p,body.dark-mode .comm-card li,body.dark-mode .deal-desc,body.dark-mode .deal-card>p:last-of-type,body.dark-mode .intro-copy p,body.dark-mode .section-head p,body.dark-mode .feed-empty p,body.dark-mode .settings-card p,body.dark-mode .release-info p,body.dark-mode .teaser-caption small,body.dark-mode .music-step p,body.dark-mode .soon-card p{color:#d0c5b1!important}
+body.dark-mode .home-dropdown-menu,body.dark-mode .settings-dropdown-menu{background:#10100f;border-color:#806438}
+body.dark-mode .home-dropdown-menu button,body.dark-mode .settings-dropdown-menu button{color:#f0e5d0}
+body.dark-mode .home-dropdown-menu button:hover,body.dark-mode .home-dropdown-menu button.active,body.dark-mode .settings-dropdown-menu button:hover{background:#c6a15b;color:#100d08}
+body.dark-mode .settings-select,body.dark-mode input,body.dark-mode textarea,body.dark-mode select,body.dark-mode .idea-filter select{background:#090909!important;color:#f8f2e6!important;border-color:#806438!important}
+body.dark-mode .like-btn,body.dark-mode .idea-moderation button,body.dark-mode .setting-choice{background:#211a0e;border-color:#806438;color:#f0d79a}
+body.dark-mode .settings-icon{background:#302411;color:#f0d79a}
+body.dark-mode .detail-dialog{background:#10100f;color:#f8f2e6;border-color:#806438}
+body.dark-mode .detail-dialog h2,body.dark-mode .detail-dialog h3{color:#f0d79a}
+body.dark-mode .detail-dialog p,body.dark-mode .detail-dialog ul{color:#d0c5b1}
+body.dark-mode .detail-close{background:#211a0e;color:#f0d79a;border-color:#806438}
+
 </style>
 </head>
 <body>
@@ -609,6 +663,8 @@ const pages=[...document.querySelectorAll('.page')];
 const navButtons=[...document.querySelectorAll('[data-page]')];
 function showPage(name){pages.forEach(p=>p.classList.toggle('active',p.id==='page-'+name));navButtons.forEach(b=>b.classList.toggle('active',b.dataset.page===name));document.getElementById('navlinks').classList.remove('show');document.querySelector('.settings-dropdown')?.classList.remove('open');document.getElementById('settingsQuickBtn')?.setAttribute('aria-expanded','false');document.querySelector('.home-dropdown')?.classList.remove('open');window.scrollTo({top:0,behavior:'smooth'});}
 navButtons.forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+const settingsMenuItem=document.getElementById('settingsMenuItem');
+if(settingsMenuItem)settingsMenuItem.addEventListener('click',()=>showPage('settings'));
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('navlinks').classList.toggle('show'));
 const settingsDropdown=document.querySelector('.settings-dropdown');
 const settingsQuickBtn=document.getElementById('settingsQuickBtn');
